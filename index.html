@@ -3,113 +3,99 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ARCHIVE-GRAVES PROTOCOL (AGC) // Accès Verrouillé</title>
+  <title>Archive-Graves Protocol // AGC — Accès Verrouillé</title>
+  <meta name="description" content="Archive-Graves Protocol (AGC) — Plateforme de déploiement d'applications et de jeux indépendants. Ouverture prévue lors de la Bêta du client AGC.">
 
-  <!-- Polices Google Fonts : Space Grotesk (Titres), JetBrains Mono (Technique), Inter (Texte) -->
+  <!-- Favicon onglet navigateur & barre des tâches (PNG + secours SVG intégré) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 89,27.5 89,72.5 50,95 11,72.5 11,27.5' fill='%23111018' stroke='%23312e42' stroke-width='3'/%3E%3Cpolygon points='50,13 82,31.5 82,68.5 50,87 18,68.5 18,31.5' fill='none' stroke='%237c3aed' stroke-width='1.5'/%3E%3Cpolygon points='50,20 54,24 50,28 46,24' fill='%23a855f7'/%3E%3Cpolygon points='50,72 54,76 50,80 46,76' fill='%23a855f7'/%3E%3Crect x='4' y='36.5' width='92' height='27' fill='%2309090d'/%3E%3Crect x='6' y='38.5' width='88' height='23' fill='%237c3aed'/%3E%3Ctext x='50' y='56' text-anchor='middle' fill='%23f5f3ff' font-family='monospace' font-weight='800' font-size='19' letter-spacing='2'%3EAGC%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <link rel="shortcut icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="./logo-agc.png">
+  <meta name="theme-color" content="#09090d">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* ==========================================================================
-       1. VARIABLES CSS & CHARTE GRAPHIQUE AGC (VIOLET THAUMATURGIE)
-       ========================================================================== */
     :root {
       --bg-main: #09090d;
       --bg-surface: #111018;
-      --bg-hover: #191726;
+      --bg-panel: #151420;
+      --bg-hover: #1b1929;
       --border-tech: #2a273b;
+      --border-strong: #3c3754;
 
       --text-primary: #eceaf5;
       --text-muted: #8b87a3;
 
       --accent-main: #7c3aed;
       --accent-hover: #9333ea;
-      --accent-glow: rgba(124, 58, 237, 0.25);
       --accent-light: #c4b5fd;
+      --accent-glow: rgba(124, 58, 237, 0.28);
 
-      --status-ready: #22c55e;
-      --status-dev: #eab308;
-      --status-locked: #ef4444;
-
-      --radius: 2px;
-      --nav-height: 68px;
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-mono: 'JetBrains Mono', 'Consolas', monospace;
-      --font-body: 'Inter', system-ui, sans-serif;
+      --status-ok: #22c55e;
+      --status-warn: #eab308;
+      --status-lock: #ef4444;
     }
 
-    /* ==========================================================================
-       2. RESET, FOND QUADRILLÉ & SCANLINES SUBTILES
-       ========================================================================== */
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    body {
+    html, body {
+      min-height: 100%;
       background-color: var(--bg-main);
       color: var(--text-primary);
-      font-family: var(--font-body);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.6;
-      min-height: 100vh;
-      padding-top: var(--nav-height);
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      position: relative;
-      background-image:
-        radial-gradient(circle at 50% 24%, rgba(124, 58, 237, 0.14) 0%, rgba(9, 9, 13, 0) 58%),
-        linear-gradient(rgba(124, 58, 237, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(124, 58, 237, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 36px 36px, 36px 36px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Scanlines très subtiles en surimpression non bloquante */
+    body {
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.14), transparent 55%),
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Effet scanlines discret */
     body::after {
-      content: '';
+      content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 90;
+      z-index: 900;
       background: repeating-linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.12) 0px,
-        rgba(0, 0, 0, 0.12) 1px,
-        transparent 1px,
-        transparent 3px
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.16) 3px,
+        rgba(0, 0, 0, 0.16) 4px
       );
-      opacity: 0.35;
+      opacity: 0.45;
     }
 
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: var(--bg-main); }
-    ::-webkit-scrollbar-thumb { background: var(--border-tech); border-radius: var(--radius); }
-    ::-webkit-scrollbar-thumb:hover { background: var(--accent-main); }
+    .mono {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+    }
 
-    /* ==========================================================================
-       3. BARRE SUPÉRIEURE FIXE
-       ========================================================================== */
+    /* Barre supérieure */
     .topbar {
-      position: fixed;
+      position: sticky;
       top: 0;
-      left: 0;
-      right: 0;
-      min-height: var(--nav-height);
-      background: rgba(9, 9, 13, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-tech);
       z-index: 100;
-      display: flex;
-      align-items: center;
-    }
-
-    .topbar-inner {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 10px 20px;
+      background: rgba(11, 10, 17, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-tech);
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -121,156 +107,142 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      min-width: 0;
+      text-decoration: none;
+      color: var(--text-primary);
     }
 
-    .brand-svg {
+    .brand svg {
+      width: 38px;
+      height: 38px;
       flex-shrink: 0;
       filter: drop-shadow(0 0 8px var(--accent-glow));
     }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
     .brand-title {
-      font-family: var(--font-display);
-      font-size: 1rem;
+      font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--text-primary);
-      line-height: 1.15;
+      line-height: 1.2;
     }
 
     .brand-sub {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
       color: var(--accent-light);
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
     }
 
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--status-locked);
-      background: rgba(239, 68, 68, 0.09);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: var(--radius);
+      gap: 8px;
       padding: 5px 10px;
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid rgba(124, 58, 237, 0.45);
+      border-radius: 2px;
+      color: var(--accent-light);
+      font-weight: 600;
+      letter-spacing: 0.06em;
     }
 
-    .status-dot {
+    .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: currentColor;
-      box-shadow: 0 0 8px currentColor;
-      animation: pulse-dot 2s infinite ease-in-out;
+      background: var(--status-warn);
+      box-shadow: 0 0 8px var(--status-warn);
+      animation: pulse 1.8s infinite;
     }
 
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.85); }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
     }
 
-    .utc-clock {
-      font-family: var(--font-mono);
+    /* Bandeau d'accès verrouillé */
+    .lock-banner {
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.18), rgba(17, 16, 24, 0.9), rgba(124, 58, 237, 0.18));
+      border-bottom: 1px solid var(--border-tech);
+      padding: 7px 16px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.06em;
-      padding: 5px 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-tech);
-      border-radius: var(--radius);
+      letter-spacing: 0.12em;
+      color: var(--accent-light);
+      text-transform: uppercase;
     }
 
-    /* ==========================================================================
-       4. CONTENEUR PRINCIPAL & SECTION HÉRO D'ATTENTE
-       ========================================================================== */
-    .main-stage {
+    /* Contenu principal */
+    main {
       flex: 1;
       width: 100%;
-      max-width: 1020px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 34px 20px 48px;
+      padding: 48px 20px 56px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 22px;
-      position: relative;
-      z-index: 10;
+      gap: 28px;
     }
 
-    .lock-panel {
+    /* Carte centrale */
+    .hero-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-tech);
-      border-top: 3px solid var(--accent-main);
-      border-radius: var(--radius);
-      padding: 34px 32px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 36px var(--accent-glow);
-    }
-
-    .hero-block {
+      border-top: 2px solid var(--accent-main);
+      border-radius: 2px;
+      padding: 36px 32px;
       text-align: center;
-      margin-bottom: 30px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
     .hero-logo {
-      display: inline-flex;
-      margin-bottom: 18px;
-      filter: drop-shadow(0 0 16px var(--accent-glow));
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 18px;
+      filter: drop-shadow(0 0 18px var(--accent-glow));
     }
 
-    .hero-badge-wrap {
+    .hero-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent-light);
+      background: rgba(124, 58, 237, 0.14);
+      border: 1px solid rgba(124, 58, 237, 0.4);
+      padding: 4px 12px;
+      border-radius: 2px;
       margin-bottom: 16px;
     }
 
-    .hero-badge {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--accent-light);
-      background: rgba(124, 58, 237, 0.14);
-      border: 1px solid rgba(124, 58, 237, 0.5);
-      border-radius: var(--radius);
-      padding: 6px 14px;
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.55rem, 3.6vw, 2.25rem);
+    .hero-card h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.65rem, 3.8vw, 2.35rem);
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--text-primary);
-      line-height: 1.2;
       margin-bottom: 14px;
+      color: #ffffff;
     }
 
     .hero-desc {
-      font-size: 0.96rem;
-      color: var(--text-muted);
       max-width: 650px;
-      margin: 0 auto;
-      line-height: 1.65;
+      margin: 0 auto 24px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
     }
 
     .hero-desc strong {
@@ -278,294 +250,233 @@
       font-weight: 600;
     }
 
-    /* ==========================================================================
-       5. GRILLE DES 3 CARTES DE STATUT SYSTÈME
-       ========================================================================== */
-    .status-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .sys-card {
-      background: var(--bg-main);
-      border: 1px solid var(--border-tech);
-      border-radius: var(--radius);
-      padding: 16px;
+    .hero-actions {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.16s ease, background-color 0.16s ease;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .sys-card:hover {
+    .btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 10px 18px;
+      border-radius: 2px;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover:not(:disabled) {
       background: var(--bg-hover);
       border-color: var(--accent-main);
     }
 
-    .sys-card-ready { border-left: 2px solid var(--status-ready); }
-    .sys-card-dev { border-left: 2px solid var(--status-dev); }
-    .sys-card-locked { border-left: 2px solid var(--status-locked); }
+    .btn-primary {
+      background: var(--accent-main);
+      border-color: var(--accent-light);
+      color: #ffffff;
+    }
 
-    .sys-head {
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Grille des 3 statuts système */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .status-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-tech);
+      border-radius: 2px;
+      padding: 18px 20px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 8px;
     }
 
-    .sys-label {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
+    .status-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .badge {
+      padding: 2px 7px;
+      border-radius: 2px;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: var(--text-muted);
     }
 
-    .sys-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
+    .badge-ok {
+      color: var(--status-ok);
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
     }
 
-    .dot-ready { background: var(--status-ready); box-shadow: 0 0 8px var(--status-ready); }
-    .dot-dev { background: var(--status-dev); box-shadow: 0 0 8px var(--status-dev); }
-    .dot-locked { background: var(--status-locked); box-shadow: 0 0 8px var(--status-locked); }
+    .badge-warn {
+      color: var(--status-warn);
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+    }
 
-    .sys-state {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
+    .badge-lock {
+      color: var(--status-lock);
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .status-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
       letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
-    .state-ready { color: var(--status-ready); }
-    .state-dev { color: var(--status-dev); }
-    .state-locked { color: var(--status-locked); }
-
-    .sys-note {
-      font-size: 0.78rem;
+    .status-card p {
+      font-size: 0.86rem;
       color: var(--text-muted);
-      line-height: 1.5;
     }
 
-    .progress-wrap {
-      margin-top: 2px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 5px;
-      background: #1a1826;
+    /* Console de journalisation */
+    .terminal {
+      background: #0c0b12;
       border: 1px solid var(--border-tech);
-      border-radius: var(--radius);
+      border-radius: 2px;
       overflow: hidden;
     }
 
-    .progress-fill {
-      width: 44%;
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent-main), var(--status-dev));
-      box-shadow: 0 0 10px rgba(234, 179, 8, 0.4);
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      color: var(--accent-light);
-    }
-
-    /* ==========================================================================
-       6. CONSOLE DE JOURNALISATION INTERACTIVE
-       ========================================================================== */
-    .console-wrapper {
-      background: #07070b;
-      border: 1px solid var(--border-tech);
-      border-left: 2px solid var(--accent-main);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .console-bar {
-      background: #12101c;
+    .terminal-bar {
+      background: var(--bg-panel);
       border-bottom: 1px solid var(--border-tech);
       padding: 9px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .console-title {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--accent-light);
-    }
-
-    .btn-tech {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 6px 12px;
-      border-radius: var(--radius);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      background: rgba(124, 58, 237, 0.12);
-      color: var(--accent-light);
-      border: 1px solid var(--accent-main);
-    }
-
-    .btn-tech:hover:not(:disabled) {
-      background: var(--accent-main);
-      color: #f5f3ff;
-      box-shadow: 0 0 14px var(--accent-glow);
-    }
-
-    .btn-tech:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .console-output {
-      padding: 14px 16px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      line-height: 1.75;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
       color: var(--text-muted);
-      max-height: 210px;
+    }
+
+    .terminal-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 3px 8px;
+      background: var(--bg-surface);
+      color: var(--accent-light);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent-main);
+      background: var(--bg-hover);
+    }
+
+    .terminal-body {
+      padding: 14px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      max-height: 190px;
       overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
     .log-line {
-      white-space: pre-wrap;
+      color: var(--text-muted);
       word-break: break-word;
     }
 
-    .log-time { color: #64607c; }
-    .log-tag { color: var(--accent-light); }
-    .log-ok { color: var(--status-ready); }
-    .log-warn { color: var(--status-dev); }
-    .log-lock { color: var(--status-locked); }
+    .log-time { color: #676280; margin-right: 8px; }
+    .log-ok { color: var(--status-ok); font-weight: 600; }
+    .log-warn { color: var(--status-warn); font-weight: 600; }
+    .log-info { color: var(--accent-light); font-weight: 600; }
+    .log-err { color: var(--status-lock); font-weight: 600; }
 
-    .cursor {
-      display: inline-block;
-      width: 7px;
-      height: 13px;
-      background: var(--accent-main);
-      vertical-align: middle;
-      margin-left: 4px;
-      animation: blink-cursor 1s steps(1) infinite;
-    }
-
-    @keyframes blink-cursor {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-
-    /* ==========================================================================
-       7. PIED DE PAGE PROPRE
-       ========================================================================== */
-    .site-footer {
-      width: 100%;
+    /* Pied de page */
+    footer {
       border-top: 1px solid var(--border-tech);
-      background: rgba(9, 9, 13, 0.94);
-      position: relative;
-      z-index: 10;
+      background: rgba(11, 10, 17, 0.94);
+      padding: 18px 24px;
+      margin-top: auto;
     }
 
     .footer-inner {
-      max-width: 1180px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 18px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-    }
-
-    .footer-left {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .footer-copy {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-primary);
-      letter-spacing: 0.04em;
-    }
-
-    .footer-sub {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
       color: var(--text-muted);
-      letter-spacing: 0.1em;
     }
 
-    .footer-actions {
+    .footer-links {
       display: flex;
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
     }
 
-    .footer-contact-link {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      border-bottom: 1px dashed var(--border-tech);
-      padding-bottom: 2px;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .footer-contact-link:hover {
+    .footer-link {
+      background: none;
+      border: none;
       color: var(--accent-light);
-      border-color: var(--accent-main);
-    }
-
-    .btn-legal {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--accent-light);
-      background: rgba(124, 58, 237, 0.12);
-      border: 1px solid var(--accent-main);
-      border-radius: var(--radius);
-      padding: 9px 15px;
+      font-family: inherit;
+      font-size: inherit;
       cursor: pointer;
-      transition: all 0.16s ease;
+      text-decoration: none;
+      padding: 0;
     }
 
-    .btn-legal:hover {
-      background: var(--accent-main);
-      color: #f5f3ff;
-      box-shadow: 0 0 16px var(--accent-glow);
+    .footer-link:hover {
+      text-decoration: underline;
+      color: #ffffff;
     }
 
-    /* ==========================================================================
-       8. FENÊTRE MODALE MENTIONS LÉGALES // PROTOCOLE LCEN
-       ========================================================================== */
+    /* Modale Mentions Légales */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 5, 8, 0.86);
-      backdrop-filter: blur(5px);
-      z-index: 200;
+      z-index: 1000;
+      background: rgba(5, 5, 9, 0.82);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -576,592 +487,385 @@
       display: flex;
     }
 
-    .modal-dialog {
+    .modal {
       width: 100%;
-      max-width: 740px;
+      max-width: 680px;
       max-height: 86vh;
       background: var(--bg-surface);
-      border: 1px solid var(--accent-main);
-      border-radius: var(--radius);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75), 0 0 32px var(--accent-glow);
+      border: 1px solid var(--border-strong);
+      border-top: 2px solid var(--accent-main);
+      border-radius: 2px;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
     }
 
     .modal-header {
-      background: #151320;
+      padding: 14px 20px;
       border-bottom: 1px solid var(--border-tech);
-      padding: 15px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      background: var(--bg-panel);
     }
 
     .modal-title {
-      font-family: var(--font-mono);
+      font-family: 'JetBrains Mono', monospace;
       font-size: 0.82rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--accent-light);
+      text-transform: uppercase;
     }
 
-    .btn-close {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border-strong);
       color: var(--text-primary);
-      background: var(--bg-main);
-      border: 1px solid var(--border-tech);
-      border-radius: var(--radius);
-      padding: 6px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 2px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .btn-close:hover {
+    .modal-close:hover {
       border-color: var(--accent-main);
-      color: var(--accent-light);
       background: var(--bg-hover);
     }
 
     .modal-body {
-      padding: 22px 24px;
+      padding: 20px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 18px;
-    }
-
-    .legal-section {
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(42, 39, 59, 0.75);
-    }
-
-    .legal-section:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
+      font-size: 0.88rem;
+      color: var(--text-muted);
     }
 
     .legal-section h3 {
-      font-family: var(--font-mono);
+      font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--accent-light);
+      color: var(--text-primary);
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      border-left: 2px solid var(--accent-main);
+      padding-left: 8px;
     }
 
     .legal-section p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .legal-section p:last-child {
-      margin-bottom: 0;
-    }
-
-    .legal-section strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .legal-section a {
-      color: var(--accent-light);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .legal-section a:hover {
-      color: #f5f3ff;
-    }
-
-    .contact-bar {
+    .mail-row {
       display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
       gap: 8px;
       margin-top: 4px;
-      padding: 7px 10px;
-      background: var(--bg-main);
+      padding: 6px 10px;
+      background: #0c0b12;
       border: 1px solid var(--border-tech);
-      border-radius: var(--radius);
-    }
-
-    .contact-mail {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
+      border-radius: 2px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
       color: var(--accent-light);
-      text-decoration: none;
     }
 
-    .contact-mail:hover {
-      text-decoration: underline;
-    }
-
-    .btn-copy {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 4px 9px;
-      border-radius: var(--radius);
-      cursor: pointer;
-      background: rgba(124, 58, 237, 0.16);
-      color: var(--accent-light);
-      border: 1px solid var(--accent-main);
-      transition: all 0.15s ease;
-    }
-
-    .btn-copy:hover {
-      background: var(--accent-main);
-      color: #f5f3ff;
-    }
-
-    .btn-copy.copied {
-      background: rgba(34, 197, 94, 0.16);
-      border-color: var(--status-ready);
-      color: var(--status-ready);
-    }
-
-    .modal-footer {
-      background: var(--bg-main);
-      border-top: 1px solid var(--border-tech);
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .modal-footer-note {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--text-muted);
-    }
-
-    /* ==========================================================================
-       9. RESPONSIVE (TABLETTE & MOBILE)
-       ========================================================================== */
-    @media (max-width: 780px) {
+    @media (max-width: 768px) {
       .status-grid {
         grid-template-columns: 1fr;
       }
-      .lock-panel {
-        padding: 24px 18px;
+      .hero-card {
+        padding: 26px 18px;
       }
-    }
-
-    @media (max-width: 620px) {
-      :root { --nav-height: 108px; }
-      .topbar-inner,
-      .footer-inner {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-      }
-      .topbar-right,
-      .footer-actions {
-        justify-content: center;
-      }
-      .modal-header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .modal-body {
-        padding: 18px 16px;
+      .topbar {
+        padding: 12px 16px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- ========================================================================
-       1. BARRE SUPÉRIEURE FIXE
-       ======================================================================== -->
+  <!-- Barre supérieure -->
   <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <!-- Logo SVG AGC -->
-        <svg class="brand-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="40" height="40" role="img" aria-label="Logo AGC">
-          <polygon points="50,5 89,27.5 89,72.5 50,95 11,72.5 11,27.5" fill="#111018" stroke="#312e42" stroke-width="2.5" stroke-linejoin="miter"/>
-          <polygon points="50,13 82,31.5 82,68.5 50,87 18,68.5 18,31.5" fill="none" stroke="#7c3aed" stroke-width="1.2" stroke-opacity="0.55"/>
-          <g stroke="#a855f7" stroke-width="1.5" fill="#7c3aed">
-            <line x1="50" y1="16" x2="50" y2="33" stroke-opacity="0.6"/>
-            <polygon points="50,21 53.5,24.5 50,28 46.5,24.5"/>
-            <line x1="50" y1="67" x2="50" y2="84" stroke-opacity="0.6"/>
-            <polygon points="50,72 53.5,75.5 50,79 46.5,75.5"/>
-          </g>
-          <rect x="4" y="36.5" width="92" height="27" fill="#09090d"/>
-          <rect x="6" y="38.5" width="88" height="23" fill="#7c3aed"/>
-          <line x1="6" y1="38.5" x2="94" y2="38.5" stroke="#c4b5fd" stroke-width="1" stroke-opacity="0.7"/>
-          <line x1="6" y1="61.5" x2="94" y2="61.5" stroke="#4c1d95" stroke-width="1.5"/>
-          <text x="51" y="56" text-anchor="middle" fill="#f5f3ff" font-family="'JetBrains Mono', 'Consolas', monospace" font-weight="800" font-size="18" letter-spacing="2.5">AGC</text>
-        </svg>
-        <div class="brand-text">
-          <span class="brand-title">ARCHIVE-GRAVES PROTOCOL</span>
-          <span class="brand-sub">TERMINAL AGC // VERROUILLAGE PRÉ-OUVERTURE</span>
-        </div>
+    <a href="#" class="brand" aria-label="Archive-Graves Protocol">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Logo AGC">
+        <polygon points="50,5 89,27.5 89,72.5 50,95 11,72.5 11,27.5" fill="#111018" stroke="#312e42" stroke-width="2.5" stroke-linejoin="miter"/>
+        <polygon points="50,13 82,31.5 82,68.5 50,87 18,68.5 18,31.5" fill="none" stroke="#7c3aed" stroke-width="1.2" stroke-opacity="0.6"/>
+        <g stroke="#a855f7" stroke-width="1.5" fill="#7c3aed">
+          <line x1="50" y1="16" x2="50" y2="33" stroke-opacity="0.65"/>
+          <polygon points="50,21 53.5,24.5 50,28 46.5,24.5"/>
+          <line x1="50" y1="67" x2="50" y2="84" stroke-opacity="0.65"/>
+          <polygon points="50,72 53.5,75.5 50,79 46.5,75.5"/>
+        </g>
+        <rect x="4" y="36.5" width="92" height="27" fill="#09090d"/>
+        <rect x="6" y="38.5" width="88" height="23" fill="#7c3aed"/>
+        <line x1="6" y1="38.5" x2="94" y2="38.5" stroke="#c4b5fd" stroke-width="1" stroke-opacity="0.75"/>
+        <line x1="6" y1="61.5" x2="94" y2="61.5" stroke="#4c1d95" stroke-width="1.5"/>
+        <text x="51" y="56" text-anchor="middle" fill="#f5f3ff" font-family="'JetBrains Mono', Consolas, monospace" font-weight="800" font-size="18" letter-spacing="2.5">AGC</text>
+      </svg>
+      <div>
+        <div class="brand-title">Archive-Graves Protocol</div>
+        <div class="brand-sub">TERMINAL AGC // ACCÈS PUBLIC RESTREINT</div>
       </div>
+    </a>
 
-      <div class="topbar-right">
-        <div class="status-pill" aria-live="polite">
-          <span class="status-dot"></span>
-          <span>● ACCÈS RESTREINT</span>
-        </div>
-        <div class="utc-clock" id="utcClock">UTC ---- -- -- // --:--:--</div>
-      </div>
+    <div class="topbar-right">
+      <span id="utcClock" title="Horloge système UTC">UTC --:--:--</span>
+      <span class="status-pill">
+        <span class="dot"></span>
+        PHASE PRÉ-BÊTA
+      </span>
     </div>
   </header>
 
-  <!-- ========================================================================
-       2. SECTION PRINCIPALE (HÉRO D'ATTENTE + STATUTS + CONSOLE)
-       ======================================================================== -->
-  <main class="main-stage">
-    <section class="lock-panel" aria-labelledby="heroHeading">
+  <div class="lock-banner">
+    [ ACCÈS STORE VERROUILLÉ — DÉPLOIEMENT PUBLIC PROGRAMMÉ POUR LA BÊTA DU CLIENT AGC ]
+  </div>
 
-      <!-- Héro d'attente -->
-      <div class="hero-block">
-        <div class="hero-logo">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="96" height="96" role="img" aria-label="Emblème officiel Archive-Graves Protocol">
-            <polygon points="50,5 89,27.5 89,72.5 50,95 11,72.5 11,27.5" fill="#111018" stroke="#312e42" stroke-width="2.5" stroke-linejoin="miter"/>
-            <polygon points="50,13 82,31.5 82,68.5 50,87 18,68.5 18,31.5" fill="none" stroke="#7c3aed" stroke-width="1.2" stroke-opacity="0.55"/>
-            <g stroke="#a855f7" stroke-width="1.5" fill="#7c3aed">
-              <line x1="50" y1="16" x2="50" y2="33" stroke-opacity="0.6"/>
-              <polygon points="50,21 53.5,24.5 50,28 46.5,24.5"/>
-              <line x1="50" y1="67" x2="50" y2="84" stroke-opacity="0.6"/>
-              <polygon points="50,72 53.5,75.5 50,79 46.5,75.5"/>
-            </g>
-            <rect x="4" y="36.5" width="92" height="27" fill="#09090d"/>
-            <rect x="6" y="38.5" width="88" height="23" fill="#7c3aed"/>
-            <line x1="6" y1="38.5" x2="94" y2="38.5" stroke="#c4b5fd" stroke-width="1" stroke-opacity="0.7"/>
-            <line x1="6" y1="61.5" x2="94" y2="61.5" stroke="#4c1d95" stroke-width="1.5"/>
-            <text x="51" y="56" text-anchor="middle" fill="#f5f3ff" font-family="'JetBrains Mono', 'Consolas', monospace" font-weight="800" font-size="18" letter-spacing="2.5">AGC</text>
-          </svg>
-        </div>
+  <!-- Contenu principal -->
+  <main>
+    <section class="hero-card">
+      <svg class="hero-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Emblème Archive-Graves Protocol">
+        <polygon points="50,5 89,27.5 89,72.5 50,95 11,72.5 11,27.5" fill="#111018" stroke="#312e42" stroke-width="2.5" stroke-linejoin="miter"/>
+        <polygon points="50,13 82,31.5 82,68.5 50,87 18,68.5 18,31.5" fill="none" stroke="#7c3aed" stroke-width="1.2" stroke-opacity="0.6"/>
+        <g stroke="#a855f7" stroke-width="1.5" fill="#7c3aed">
+          <line x1="50" y1="16" x2="50" y2="33" stroke-opacity="0.65"/>
+          <polygon points="50,21 53.5,24.5 50,28 46.5,24.5"/>
+          <line x1="50" y1="67" x2="50" y2="84" stroke-opacity="0.65"/>
+          <polygon points="50,72 53.5,75.5 50,79 46.5,75.5"/>
+        </g>
+        <rect x="4" y="36.5" width="92" height="27" fill="#09090d"/>
+        <rect x="6" y="38.5" width="88" height="23" fill="#7c3aed"/>
+        <line x1="6" y1="38.5" x2="94" y2="38.5" stroke="#c4b5fd" stroke-width="1" stroke-opacity="0.75"/>
+        <line x1="6" y1="61.5" x2="94" y2="61.5" stroke="#4c1d95" stroke-width="1.5"/>
+        <text x="51" y="56" text-anchor="middle" fill="#f5f3ff" font-family="'JetBrains Mono', Consolas, monospace" font-weight="800" font-size="18" letter-spacing="2.5">AGC</text>
+      </svg>
 
-        <div class="hero-badge-wrap">
-          <span class="hero-badge">STATUT : PORTAIL FERMÉ AU PUBLIC</span>
-        </div>
+      <div class="hero-tag">STATUT DU RÉSEAU // NON OUVERT</div>
+      <h1>Portail en attente d'ouverture</h1>
+      <p class="hero-desc">
+        La plateforme <strong>Archive-Graves Protocol (AGC)</strong> n'est pas encore ouverte au public.
+        L'infrastructure du store et la distribution des dossiers seront activées dès que le
+        <strong>Launcher AGC</strong> aura atteint sa version <strong>Bêta</strong>.
+      </p>
 
-        <h1 id="heroHeading" class="hero-title">LA PLATEFORME N'EST PAS ENCORE OUVERTE</h1>
-        <p class="hero-desc">
-          Le store et le catalogue officiel d'<strong>Archive-Graves Protocol</strong> seront mis en ligne dès que le
-          <strong>Terminal Client (Launcher AGC)</strong> atteindra au moins sa phase <strong>Bêta</strong>.
-        </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" disabled title="Disponible lors de la Bêta">
+          [ CLIENT AGC — BÊTA EN COURS ]
+        </button>
+        <button class="btn" id="diagBtn" type="button">
+          [ TESTER L'ÉTAT DU RÉSEAU ]
+        </button>
+        <button class="btn" id="openLegalBtn" type="button">
+          [ MENTIONS LÉGALES ]
+        </button>
       </div>
+    </section>
 
-      <!-- 3. Grille des 3 cartes de statut système -->
-      <div class="status-grid" aria-label="Statut des systèmes AGC">
-        <!-- Carte 1 : Vitrine Web -->
-        <article class="sys-card sys-card-ready">
-          <div class="sys-head">
-            <span class="sys-label">VITRINE WEB (STORE)</span>
-            <span class="sys-dot dot-ready" aria-hidden="true"></span>
-          </div>
-          <div class="sys-state state-ready">PRÊT / EN VEILLE</div>
-          <p class="sys-note">Interface du store finalisée, en attente du signal de mise en ligne.</p>
-        </article>
-
-        <!-- Carte 2 : Terminal Client -->
-        <article class="sys-card sys-card-dev">
-          <div class="sys-head">
-            <span class="sys-label">TERMINAL CLIENT (LAUNCHER)</span>
-            <span class="sys-dot dot-dev" aria-hidden="true"></span>
-          </div>
-          <div class="sys-state state-dev">EN DÉVELOPPEMENT — PRÉ-BÊTA</div>
-          <div class="progress-wrap" aria-label="Avancement vers la phase Bêta : 44%">
-            <div class="progress-track">
-              <div class="progress-fill"></div>
-            </div>
-            <div class="progress-meta">
-              <span>JALON : BÊTA PUBLIQUE</span>
-              <span>44%</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Carte 3 : Catalogue & Archives -->
-        <article class="sys-card sys-card-locked">
-          <div class="sys-head">
-            <span class="sys-label">CATALOGUE &amp; ARCHIVES</span>
-            <span class="sys-dot dot-locked" aria-hidden="true"></span>
-          </div>
-          <div class="sys-state state-locked">ACCÈS RESTREINT</div>
-          <p class="sys-note">Fiches projets, builds et téléchargements maintenus verrouillés.</p>
-        </article>
-      </div>
-
-      <!-- 4. Console de journalisation système interactive -->
-      <div class="console-wrapper" aria-label="Console de journalisation AGC">
-        <div class="console-bar">
-          <span class="console-title">JOURNAL SYSTÈME // MONITEUR DE DÉPLOIEMENT AGC</span>
-          <button type="button" id="refreshStatusBtn" class="btn-tech">[ ACTUALISER LE STATUT ]</button>
+    <!-- 3 cartes de statut -->
+    <section class="status-grid" aria-label="État des modules AGC">
+      <article class="status-card">
+        <div class="status-head">
+          <span>MODULE // 01</span>
+          <span class="badge badge-ok">PRÊT</span>
         </div>
-        <div class="console-output" id="consoleOutput" aria-live="polite"></div>
-      </div>
+        <h2>Vitrine Web AGC</h2>
+        <p>Interface de présentation et identité visuelle déployées sur le nœud public.</p>
+      </article>
 
+      <article class="status-card">
+        <div class="status-head">
+          <span>MODULE // 02</span>
+          <span class="badge badge-warn">PRÉ-BÊTA</span>
+        </div>
+        <h2>Launcher Client Windows</h2>
+        <p>Développement du client d'installation, décompression et mise à jour automatique.</p>
+      </article>
+
+      <article class="status-card">
+        <div class="status-head">
+          <span>MODULE // 03</span>
+          <span class="badge badge-lock">RESTREINT</span>
+        </div>
+        <h2>Catalogue &amp; Dossiers</h2>
+        <p>Index des jeux et logiciels verrouillé jusqu'à la validation de la Bêta.</p>
+      </article>
+    </section>
+
+    <!-- Console système -->
+    <section class="terminal" aria-label="Journal système AGC">
+      <div class="terminal-bar">
+        <span>AGC_SYS_LOG // TERMINAL DE DIAGNOSTIC</span>
+        <div class="terminal-controls">
+          <button type="button" class="mini-btn" id="clearLogBtn">[ EFFACER ]</button>
+        </div>
+      </div>
+      <div class="terminal-body" id="logOutput"></div>
     </section>
   </main>
 
-  <!-- ========================================================================
-       5. PIED DE PAGE PROPRE
-       ======================================================================== -->
-  <footer class="site-footer">
+  <!-- Pied de page -->
+  <footer>
     <div class="footer-inner">
-      <div class="footer-left">
-        <div class="footer-copy">© 2026 Archive-Graves Protocol (AGC) — Tous droits réservés.</div>
-        <div class="footer-sub">RÉSEAU ARCHIVE-GRAVES // PROJET INDÉPENDANT</div>
-      </div>
-
-      <div class="footer-actions">
-        <a href="mailto:dr.ashleygraves@gmail.com" class="footer-contact-link">dr.ashleygraves@gmail.com</a>
-        <button type="button" id="openLegalBtn" class="btn-legal" aria-haspopup="dialog" aria-controls="legalModal">
-          [ MENTIONS LÉGALES ]
-        </button>
+      <div>© 2026 Archive-Graves Protocol (AGC) — Tous droits réservés.</div>
+      <div class="footer-links">
+        <a class="footer-link" href="mailto:dr.ashleygraves@gmail.com">dr.ashleygraves@gmail.com</a>
+        <span>//</span>
+        <button type="button" class="footer-link" id="footerLegalBtn">Mentions Légales</button>
       </div>
     </div>
   </footer>
 
-  <!-- ========================================================================
-       6. FENÊTRE MODALE : MENTIONS LÉGALES // PROTOCOLE LCEN
-       ======================================================================== -->
-  <div id="legalModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
-    <div class="modal-dialog">
+  <!-- Modale Mentions Légales -->
+  <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <div class="modal">
       <div class="modal-header">
-        <h2 id="legalModalTitle" class="modal-title">MENTIONS LÉGALES // PROTOCOLE LCEN</h2>
-        <button type="button" id="closeLegalTopBtn" class="btn-close">[ FERMER ]</button>
+        <div class="modal-title" id="legalTitle">Mentions Légales // Protocole LCEN (France)</div>
+        <button type="button" class="modal-close" id="closeLegalBtn">[ FERMER ]</button>
       </div>
-
       <div class="modal-body">
-        <!-- 1. Éditeur -->
-        <section class="legal-section">
-          <h3>1. Éditeur du site (particulier, France)</h3>
+        <div class="legal-section">
+          <h3>1. Éditeur du site</h3>
           <p>
-            Le présent site <strong>Archive-Graves Protocol (AGC)</strong> est un site personnel et non commercial édité à titre particulier.
-            Conformément à l'article <strong>6-III-2 de la loi n° 2004-575</strong> pour la Confiance dans l'Économie Numérique (LCEN),
-            les coordonnées civiles de l'éditeur ont été communiquées à l'hébergeur.
+            Le site <strong>Archive-Graves Protocol (AGC)</strong> est édité à titre personnel et non commercial par un particulier résidant en France. Conformément à l'article 6-III-2 de la loi n° 2004-575 du 21 juin 2004 (LCEN), l'identité complète de l'éditeur a été communiquée à l'hébergeur.
           </p>
-          <div class="contact-bar">
-            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">CONTACT DIRECT :</span>
-            <a href="mailto:dr.ashleygraves@gmail.com" class="contact-mail">dr.ashleygraves@gmail.com</a>
-            <button type="button" id="copyEmailBtn" class="btn-copy">[ COPIER ]</button>
+          <div class="mail-row">
+            <span id="contactMail">dr.ashleygraves@gmail.com</span>
+            <button type="button" class="mini-btn" id="copyMailBtn">[ COPIER ]</button>
           </div>
-        </section>
+        </div>
 
-        <!-- 2. Hébergement -->
-        <section class="legal-section">
+        <div class="legal-section">
           <h3>2. Hébergement</h3>
           <p>
-            Ce site est hébergé par <strong>GitHub Pages</strong> — <strong>GitHub, Inc.</strong>,
-            88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis
-            (<a href="https://pages.github.com" target="_blank" rel="noopener noreferrer">https://pages.github.com</a>).
+            Ce site est hébergé gratuitement par <strong>GitHub Pages</strong>, service fourni par :<br>
+            <strong>GitHub, Inc.</strong> — 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis.<br>
+            Site : https://pages.github.com
           </p>
-          <p>
-            <em>Note :</em> le cas échéant, si le déploiement est effectué via dépôt privé, l'hébergement est assuré par
-            <strong>Cloudflare Pages</strong> — Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis.
-          </p>
-        </section>
+        </div>
 
-        <!-- 3. Propriété intellectuelle -->
-        <section class="legal-section">
+        <div class="legal-section">
           <h3>3. Propriété intellectuelle</h3>
           <p>
-            Le design, le code source, le logo <strong>AGC</strong>, la charte graphique et les contenus originaux présents sur ce site
-            sont protégés par le droit d'auteur (article <strong>L.111-1 du Code de la propriété intellectuelle</strong>).
-            <strong>Tous droits réservés</strong> ; toute copie, reproduction ou réutilisation, totale ou partielle, sans autorisation écrite préalable est interdite.
+            Sauf mention contraire explicite, l'ensemble des contenus présents sur ce site (nom Archive-Graves Protocol, emblème AGC, charte graphique, textes et code source) est protégé par le Code de la propriété intellectuelle (art. L.111-1). <strong>Tous droits réservés.</strong> Toute reproduction, copie ou redistribution sans autorisation préalable est interdite.
           </p>
-        </section>
+        </div>
 
-        <!-- 4. Clause de non-affiliation -->
-        <section class="legal-section">
+        <div class="legal-section">
           <h3>4. Clause de non-affiliation</h3>
           <p>
-            <strong>Archive-Graves Protocol (AGC)</strong> est un projet indépendant, non affilié à
-            <strong>Valve Corporation / Steam</strong> ni au <strong>Wiki SCP / Fondation SCP</strong>.
+            <strong>Archive-Graves Protocol (AGC)</strong> est un projet indépendant. Il n'est ni affilié, ni sponsorisé, ni approuvé par Valve Corporation (Steam) ni par le Wiki de la Fondation SCP. Les œuvres éventuellement proposées sur cette plateforme restent la propriété de leurs auteurs respectifs.
           </p>
-        </section>
+        </div>
 
-        <!-- 5. Données personnelles & Cookies -->
-        <section class="legal-section">
+        <div class="legal-section">
           <h3>5. Données personnelles &amp; Cookies</h3>
           <p>
-            Aucune donnée personnelle n'est collectée, et aucun cookie publicitaire ou traceur n'est déposé sur cette page d'attente.
-            Toute demande (RGPD, signalement, contact) peut être envoyée à
-            <a href="mailto:dr.ashleygraves@gmail.com">dr.ashleygraves@gmail.com</a>.
+            Cette page d'attente ne dépose aucun cookie publicitaire ou traceur et ne collecte aucune donnée personnelle. Les polices de caractères sont chargées via Google Fonts. Pour toute demande relative au site, utilisez l'adresse de contact indiquée ci-dessus.
           </p>
-        </section>
-      </div>
-
-      <div class="modal-footer">
-        <span class="modal-footer-note">ARCHIVE-GRAVES PROTOCOL // DOCUMENT PUBLIC LCEN</span>
-        <button type="button" id="closeLegalBottomBtn" class="btn-close">[ FERMER ]</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================================
-       7. LOGIQUE JAVASCRIPT : HORLOGE UTC, CONSOLE INTERACTIVE, MODALE & COPIE
-       ======================================================================== -->
   <script>
-    (function () {
-      'use strict';
+    const utcClock = document.getElementById('utcClock');
+    const logOutput = document.getElementById('logOutput');
+    const diagBtn = document.getElementById('diagBtn');
+    const clearLogBtn = document.getElementById('clearLogBtn');
+    const legalModal = document.getElementById('legalModal');
+    const openLegalBtn = document.getElementById('openLegalBtn');
+    const footerLegalBtn = document.getElementById('footerLegalBtn');
+    const closeLegalBtn = document.getElementById('closeLegalBtn');
+    const copyMailBtn = document.getElementById('copyMailBtn');
 
-      const CONTACT_EMAIL = 'dr.ashleygraves@gmail.com';
-      const pad = n => String(n).padStart(2, '0');
+    function getUtcTime() {
+      const now = new Date();
+      return now.toISOString().split('T')[1].slice(0, 8);
+    }
 
-      function getUtcTimeString() {
-        const now = new Date();
-        return `${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}`;
+    function updateClock() {
+      utcClock.textContent = `UTC ${getUtcTime()}`;
+    }
+
+    function addLog(level, message) {
+      const line = document.createElement('div');
+      line.className = 'log-line';
+      const cls = {
+        OK: 'log-ok',
+        WARN: 'log-warn',
+        INFO: 'log-info',
+        LOCK: 'log-err'
+      }[level] || 'log-info';
+
+      line.innerHTML = `<span class="log-time">[${getUtcTime()}]</span><span class="${cls}">[${level}]</span> ${message}`;
+      logOutput.appendChild(line);
+      logOutput.scrollTop = logOutput.scrollHeight;
+    }
+
+    function runInitLogs() {
+      logOutput.innerHTML = '';
+      addLog('INFO', 'Initialisation du nœud public Archive-Graves Protocol (AGC)...');
+      addLog('OK', 'Vitrine web statique en ligne.');
+      addLog('WARN', 'Client desktop AGC en développement (phase pré-bêta).');
+      addLog('LOCK', 'Catalogue public verrouillé jusqu’à la sortie de la Bêta.');
+    }
+
+    diagBtn.addEventListener('click', () => {
+      addLog('INFO', 'Vérification manuelle des modules AGC...');
+      setTimeout(() => addLog('OK', 'Portail web : accessible (latence nominale).'), 220);
+      setTimeout(() => addLog('WARN', 'Launcher AGC : aucune build Bêta publique publiée.'), 480);
+      setTimeout(() => addLog('LOCK', 'Statut d’ouverture : en attente de validation Bêta.'), 740);
+    });
+
+    clearLogBtn.addEventListener('click', () => {
+      logOutput.innerHTML = '';
+      addLog('INFO', 'Journal effacé. En attente d’instructions.');
+    });
+
+    function openModal() {
+      legalModal.classList.add('open');
+      addLog('INFO', 'Consultation du dossier Mentions Légales (LCEN).');
+    }
+
+    function closeModal() {
+      legalModal.classList.remove('open');
+    }
+
+    openLegalBtn.addEventListener('click', openModal);
+    footerLegalBtn.addEventListener('click', openModal);
+    closeLegalBtn.addEventListener('click', closeModal);
+
+    legalModal.addEventListener('click', (e) => {
+      if (e.target === legalModal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && legalModal.classList.contains('open')) {
+        closeModal();
       }
+    });
 
-      // 1. Horloge UTC temps réel
-      function updateUtcClock() {
-        const now = new Date();
-        const dateStr = `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}-${pad(now.getUTCDate())}`;
-        const timeStr = `${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}`;
-        const clockEl = document.getElementById('utcClock');
-        if (clockEl) {
-          clockEl.textContent = `UTC ${dateStr} // ${timeStr}`;
-        }
+    copyMailBtn.addEventListener('click', async () => {
+      const mail = 'dr.ashleygraves@gmail.com';
+      try {
+        await navigator.clipboard.writeText(mail);
+        copyMailBtn.textContent = '[ COPIÉ ]';
+        addLog('OK', `Adresse de contact copiée : ${mail}`);
+        setTimeout(() => { copyMailBtn.textContent = '[ COPIER ]'; }, 2000);
+      } catch {
+        copyMailBtn.textContent = '[ ERREUR ]';
+        setTimeout(() => { copyMailBtn.textContent = '[ COPIER ]'; }, 2000);
       }
+    });
 
-      // 2. Console de journalisation système interactive
-      const consoleOutput = document.getElementById('consoleOutput');
-      const refreshStatusBtn = document.getElementById('refreshStatusBtn');
-
-      function appendLog(tag, text, statusText, statusClass) {
-        if (!consoleOutput) return;
-        const line = document.createElement('div');
-        line.className = 'log-line';
-        const statusHtml = statusText ? ` <span class="${statusClass}">${statusText}</span>` : '';
-        line.innerHTML = `<span class="log-time">[${getUtcTimeString()} UTC]</span> <span class="log-tag">[${tag}]</span> ${text}${statusHtml}`;
-        consoleOutput.appendChild(line);
-        consoleOutput.scrollTop = consoleOutput.scrollHeight;
-      }
-
-      function renderInitialLogs() {
-        if (!consoleOutput) return;
-        consoleOutput.innerHTML = '';
-        appendLog('AGC-NET', 'Initialisation du nœud vitrine Archive-Graves Protocol...', 'PRÊT / EN VEILLE', 'log-ok');
-        appendLog('AGC-CLI', 'Vérification du Terminal Client (Launcher AGC)...', 'PRÉ-BÊTA (44%)', 'log-warn');
-        appendLog('AGC-CAT', 'Contrôle d\'accès au catalogue et aux archives...', 'VERROUILLÉ', 'log-lock');
-
-        const promptLine = document.createElement('div');
-        promptLine.className = 'log-line';
-        promptLine.id = 'consolePrompt';
-        promptLine.innerHTML = `<span class="log-tag">&gt;</span> En attente du jalon Bêta du Launcher AGC pour ouverture publique<span class="cursor" aria-hidden="true"></span>`;
-        consoleOutput.appendChild(promptLine);
-      }
-
-      function runStatusCheck() {
-        if (!refreshStatusBtn || !consoleOutput) return;
-        refreshStatusBtn.disabled = true;
-        refreshStatusBtn.textContent = '[ VÉRIFICATION... ]';
-
-        const oldPrompt = document.getElementById('consolePrompt');
-        if (oldPrompt) oldPrompt.remove();
-
-        appendLog('AGC-PING', 'Interrogation du statut de déploiement AGC...', '', '');
-
-        setTimeout(() => {
-          appendLog('AGC-RES', 'Store : PRÊT | Launcher : PRÉ-BÊTA | Portail public :', 'TOUJOURS FERMÉ', 'log-lock');
-
-          const promptLine = document.createElement('div');
-          promptLine.className = 'log-line';
-          promptLine.id = 'consolePrompt';
-          promptLine.innerHTML = `<span class="log-tag">&gt;</span> Vérification terminée. Ouverture programmée dès la Bêta du Launcher<span class="cursor" aria-hidden="true"></span>`;
-          consoleOutput.appendChild(promptLine);
-          consoleOutput.scrollTop = consoleOutput.scrollHeight;
-
-          refreshStatusBtn.disabled = false;
-          refreshStatusBtn.textContent = '[ ACTUALISER LE STATUT ]';
-        }, 420);
-      }
-
-      // 3. Modale Mentions Légales
-      const legalModal = document.getElementById('legalModal');
-      const openLegalBtn = document.getElementById('openLegalBtn');
-      const closeLegalTopBtn = document.getElementById('closeLegalTopBtn');
-      const closeLegalBottomBtn = document.getElementById('closeLegalBottomBtn');
-
-      function openLegalModal() {
-        if (!legalModal) return;
-        legalModal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-        if (closeLegalTopBtn) closeLegalTopBtn.focus();
-      }
-
-      function closeLegalModal() {
-        if (!legalModal) return;
-        legalModal.classList.remove('open');
-        document.body.style.overflow = '';
-        if (openLegalBtn) openLegalBtn.focus();
-      }
-
-      // 4. Copie de l'email de contact (compatible iFrame via document.execCommand)
-      const copyEmailBtn = document.getElementById('copyEmailBtn');
-      let copyResetTimer = null;
-
-      function copyContactEmail() {
-        const tempInput = document.createElement('textarea');
-        tempInput.value = CONTACT_EMAIL;
-        tempInput.setAttribute('readonly', '');
-        tempInput.style.position = 'fixed';
-        tempInput.style.opacity = '0';
-        document.body.appendChild(tempInput);
-        tempInput.select();
-
-        let success = false;
-        try {
-          success = document.execCommand('copy');
-        } catch (err) {
-          success = false;
-        }
-        document.body.removeChild(tempInput);
-
-        if (copyEmailBtn) {
-          copyEmailBtn.textContent = success ? '[ COPIÉ ✓ ]' : '[ ERREUR ]';
-          if (success) copyEmailBtn.classList.add('copied');
-          clearTimeout(copyResetTimer);
-          copyResetTimer = setTimeout(() => {
-            copyEmailBtn.textContent = '[ COPIER ]';
-            copyEmailBtn.classList.remove('copied');
-          }, 2200);
-        }
-      }
-
-      // Initialisation au chargement du DOM
-      document.addEventListener('DOMContentLoaded', () => {
-        updateUtcClock();
-        setInterval(updateUtcClock, 1000);
-        renderInitialLogs();
-
-        if (refreshStatusBtn) refreshStatusBtn.addEventListener('click', runStatusCheck);
-        if (openLegalBtn) openLegalBtn.addEventListener('click', openLegalModal);
-        if (closeLegalTopBtn) closeLegalTopBtn.addEventListener('click', closeLegalModal);
-        if (closeLegalBottomBtn) closeLegalBottomBtn.addEventListener('click', closeLegalModal);
-        if (copyEmailBtn) copyEmailBtn.addEventListener('click', copyContactEmail);
-
-        if (legalModal) {
-          legalModal.addEventListener('click', (event) => {
-            if (event.target === legalModal) closeLegalModal();
-          });
-        }
-
-        document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape' && legalModal && legalModal.classList.contains('open')) {
-            closeLegalModal();
-          }
-        });
-      });
-    })();
+    updateClock();
+    setInterval(updateClock, 1000);
+    runInitLogs();
   </script>
 </body>
 </html>
